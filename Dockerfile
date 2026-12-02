@@ -51,6 +51,8 @@ RUN tlmgr option repository https://ftp.jaist.ac.jp/pub/CTAN/systems/texlive/tln
     tar -xzvf tex-fmt.tar.gz && \
     mv tex-fmt /usr/local/bin && \
     rm tex-fmt.tar.gz && \
+    curl -L https://github.com/jolars/badness/releases/latest/download/badness-$(uname -m)-unknown-linux-musl.tar.gz \
+    | tar -xz -C /usr/local/bin ./badness && \
     useradd -m -u 1001 -s /bin/bash latex
 
 USER latex
